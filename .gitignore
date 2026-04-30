@@ -1,0 +1,38 @@
+# ===== LaTeX 编译产物 =====
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# beamer 演示文稿
+*.nav
+*.snm
+*.vrb
+
+# 临时备份
+*.bak
+*~
+
+# ===== 编辑器 / IDE =====
+.vscode/
+.idea/
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 输出 PDF =====
+# 默认不忽略，最终 PDF 也纳入版本管理（这样别人 clone 后不用编译就能看）
+# 如果你不想跟踪 PDF，取消下面这行的注释：
+# *.pdf
