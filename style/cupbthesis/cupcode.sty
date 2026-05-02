@@ -1,0 +1,22 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cupcode}[2022/05/16]
+
+\RequirePackage{listings}
+\lstset{
+  basicstyle = \ttfamily,
+  keywordstyle = \ttfamily\bfseries,
+  commentstyle = \ttfamily\itshape,
+  stringstyle = \ttfamily,
+  columns = flexible,
+  tabsize = 4,
+  numbers = left,
+  stepnumber = 5,
+  numberfirstline = true,
+  numberstyle = \scriptsize,
+  frame = leftline,
+  framerule = 2pt,
+  rulecolor = \color{gray},
+}
+\lstnewenvironment{code}[1][1]{\lstset{firstnumber={#1}}}{}
+
+\endinput

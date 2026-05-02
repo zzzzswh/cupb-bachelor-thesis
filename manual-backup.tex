@@ -1,0 +1,380 @@
+\documentclass{cupbthesis}
+
+\thesissetup{
+  code={114514},
+  stunum={1919810},
+  title={\cls{cupbthesis} 文档类——%
+    中国石油大学（北京）学士学位论文模板},
+  entitle={Document class \cls{cupbthesis}},
+  school={能动学院},
+  major={生物能源},
+  student={李田所},
+  teacher={左淳平},
+  datefrom={2022年1月14日},
+  dateto={2022年5月14日},
+}
+
+\usepackage{cupcode}
+
+\graphicspath{{figures/}}
+
+\def\cls{\textsf}
+\def\pkg{\textsf}
+\def\opt{\texttt}
+\def\cs#1{\texttt{\char`\\#1}}
+\def\env{\texttt}
+
+\usepackage[unicode]{hyperref}
+
+\addbibresource{bib/main.bib}
+
+\begin{document}
+% \maketitle
+\frontmatter
+
+\begin{abstract}{\LaTeX；文档类}
+\cls{cupbthesis} 文档类是中国石油大学（北京）学士学位论文的 
+\LaTeX{} 模板，用 \LaTeXe{} 和 \TeX{} 写成。
+\end{abstract}
+
+\begin{enabstract}{\LaTeX, document class}
+Document class \cls{cupbthesis} is the template for the bachelor's 
+thesis of CHINA UNIVERSITY OF PETROLEUM, BEIJING, written in 
+\LaTeXe{} and \TeX{}.
+\end{enabstract}
+
+\tableofcontents
+
+\begin{preface}
+前言注意不要与摘要内容雷同。
+
+这里没什么好写的，就不写了。
+\end{preface}
+
+\chapter{使用须知}
+\section{编译方式}
+应当使用 \textcolor{red}{\ttfamily\bfseries xelatex} 
+编译方式，不支持 \texttt{pdflatex} 和 \texttt{lualatex}。
+在 \TeX Page 中，编译方式可以在最上面的%
+\textcolor{red}{“设置 → \LaTeX{} 编译器”}中设定。
+
+\section{文档类选项}
+本文档类支持毕业论文和毕业设计两种模式，通过文档类选项控制。
+分别是：
+\begin{code}
+\documentclass[thesis]{cupbthesis} % 毕业论文
+\end{code}
+和
+\begin{code}
+\documentclass[project]{cupbthesis} % 毕业设计
+\end{code}
+其中毕业论文模式的文档类可选参数 \opt{thesis} 可以不手动指定。
+
+
+\section{文档结构}
+\cls{cupbthesis}文档类基于 \LaTeXe{} standard document class 
+\cls{book} 重构而成，文档结构与 \cls{book} 基本相同。列举如下：
+\begin{code}
+% 导言区
+\documentclass{cupbthesis}
+
+\thesissetup{ % 配置文档类
+  key1 = {val1},
+  key2 = {val2},
+  ...,
+}
+
+% 正文
+\begin{document}
+
+% 中英文摘要
+
+\tableofcontents % 目录
+
+% 前言、正文
+
+\printbibliography % 参考文献
+
+\appendix
+% 附录
+
+% 致谢
+
+\end{document}
+\end{code}
+
+\section{配置文档类}
+配置文档类通过 \textcolor{red}{\bfseries\cs{thesissetup}} 
+命令完成。\cs{thesissetup} 命令的参数为键值列表，也就是 
+\texttt{\textit{key$_1$}=\textit{value$_1$},%
+\textit{key$_2$}=\textit{value$_2$},\dots} 的形式。
+注意各个键值之间需要用英文逗号（Unicode: \texttt{U+002C} 或 
+ACSII\textsubscript{hex}: \texttt{2C}）分隔开。
+
+下面介绍各个键值：
+\begin{description}
+\item[\opt{code=}] 单位代码；
+\item[\opt{stunum=}] 学号；
+\item[\opt{title=}] 中文题目；
+\item[\opt{entitle=}] 英文题目；
+\item[\opt{school=}] 学院名称；
+\item[\opt{major=}] 专业名称；
+\item[\opt{student=}] 学生姓名；
+\item[\opt{teacher=}] 指导教师；
+\item[\opt{datefrom=} 和 \opt{dateto=}] 起止时间。
+\end{description}
+
+举个例子，本文档的配置为：
+\begin{code}
+\thesissetup{
+  code = {114514},
+  stunum = {1919810},
+  title = {\textsf{cupbthesis} 文档类——%
+    中国石油大学（北京）学士学位论文模板},
+  entitle = {Document class \textsf{cupbthesis}},
+  school = {能动学院},
+  major = {生物能源},
+  student = {李田所},
+  teacher = {左淳平},
+  datefrom = {2022年1月14日},
+  dateto = {2022年5月14日},
+}
+\end{code}
+配置文档类的代码如前一节所示，应放在导言区。
+
+\textcolor{red}{\bfseries 本文档类中不可通过 \cs{title}、
+\cs{author}、\cs{date} 命令指定标题、作者和日期。应当在 
+\cs{thesissetup} 命令的键值列表参数中进行指定（如上）。}
+
+\section{正文环境——封面、摘要、目录、前言、致谢}
+\textbf{封面：}自动生成，无需使用 \cs{maketitle}。
+
+\textcolor{red}{\bfseries 再次强调：本文档类无需通过 \cs{title} 
+等命令设置标题、作者和日期，这些信息在 \cs{thesissetup} 中进行设定。}
+
+\textbf{摘要环境：}\env{abstract} 和 \env{enabstract} 
+分别为中英文摘要环境。这两个环境带有一个必选参数，这个必选参数的
+内容为\textbf{关键词}。举个例子：
+\begin{code}
+\begin{abstract}{中文关键词 1；中文关键词 2}
+摘要内容。
+\end{abstract}
+
+\begin{enabstract}{Keyword 1, Keyword 2}
+The contents of abstract.
+\end{enabstract}
+\end{code}
+
+\textbf{目录：}用 \cs{tableofcontents} 命令生成。
+
+\textbf{前言：}\env{preface} 环境，不带参数，位于目录后。举个例子：
+\begin{code}
+\begin{preface}
+内容。
+\end{preface}
+\end{code}
+
+\textbf{致谢：}\env{finalthanks} 环境，不带参数，位于最后。举个例子：
+\begin{code}
+\begin{finalthanks}
+内容。
+\end{finalthanks}
+\end{code}
+
+\textbf{注意，这 4 个环境最后都会自动分页，使用时无需手动分页。}
+
+\section{图表标题控制}
+按照要求，本文档类中的图表标题使用中英双语，
+命令为 \cs{bicaption}。
+
+\cs{bicaption} 命令的两个参数分别为中文图表标题和中英文图表标题。
+举两个例子：
+\begin{code}
+\begin{table}[ht]
+\centering
+\bicaption{中文标题}{English caption}
+\begin{tabular}{cc}
+\toprule
+这 & 是 \\
+\midrule
+表 & 格 \\
+\bottomrule
+\end{tabular}
+\label{tab:bicaption-example}
+\end{table}
+\end{code}
+
+\begin{table}[ht]
+\centering
+\bicaption{中文表标题}{English table caption}
+\begin{tabular}{cc}
+\toprule
+这 & 是 \\
+\midrule
+表 & 格 \\
+\bottomrule
+\end{tabular}
+\label{tab:bicaption-example}
+\end{table}
+
+\begin{code}
+\begin{figure}[ht]
+\centering
+\fbox{\huge 这是图片}
+\bicaption{中文图标题}{English figure caption}
+\label{fig:caption-example}
+\end{figure}
+\end{code}
+
+\begin{figure}[ht]
+\centering
+\fbox{\huge 这是图片}
+\bicaption{中文图标题}{English figure caption}
+\label{fig:caption-example}
+\end{figure}
+
+引用图表的方法仍然是通过 \cs{ref} 命令引用标签。
+
+\textbf{如果需要使得浮动体图表放在固定位置，
+可以使用 \pkg{float} 宏包。}
+也就是在导言区加上一行：
+\begin{code}
+\usepackage{float}
+\end{code}
+然后将浮动体图表的可选参数设置为 \textbf{\opt{H}}。
+
+\textbf{三线表}通过 \pkg{booktabs} 宏包提供支持，用户无需手动引入。
+其命令见本节前面的代码（得到表 \ref{tab:bicaption-example}）。
+
+\textbf{插图}通过 \pkg{graphicx} 宏包提供支持，用户无需手动引入。
+插图命令为 \cs{includegraphics}，另见 
+\url{http://mirrors.ctan.org/info/lshort%
+/chinese/lshort-zh-cn.pdf}。
+
+\section{数学支持}
+本文档类使用 \pkg{unicode-math} 宏包作为数学支持，
+已经配置好数学字体，无需任何数学字体包。
+
+需要注意的是，有些宏包会与本文档类产生冲突，比如 \pkg{bm}、
+\pkg{upgreek}。
+
+\textbf{直立体希腊字母}在本文档类中原生支持，命令为 
+\cs{upalpha}、\cs{upbeta} 等等，也可以直接输入 Unicode 字符。
+% 如果需要在数学模式外输入希腊字母，可以直接输入。
+
+\textbf{向量和矩阵}建议使用粗斜体表示，命令为 \cs{mathbfit}。
+也可以在导言区另做出重定义：
+\begin{code}
+\newcommand\vc{\mathbfit}
+\newcommand\mtx{\mathbfit}
+\end{code}
+\newcommand\vc{\mathbfit}
+\newcommand\mtx{\mathbfit}
+这样在正文中使用 \verb|$\vc{a}$| 就得到了 $\vc{a}$，
+使用 \verb|$\mtx{A}$| 就得到了 $\mtx{A}$。
+
+如果您准备从某个已经使用了 \pkg{bm} 宏包的文档转移至本文档类，
+\cs{bm} 命令\textbf{不会}崩溃，但是如果 \cs{bm} 命令的参数较长
+时，可能会出现错误的效果。
+
+最后举个例子：
+\begin{code}
+\[
+  \frac{1}{\sqrt{2\uppi}\sigma} \int_{-\infty}^{+\infty}
+  \mathrm{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,\mathrm{d}x = 1.
+\]
+\end{code}
+得到的是：
+\[
+  \frac{1}{\sqrt{2\uppi}\sigma} \int_{-\infty}^{+\infty}
+  \mathrm{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,\mathrm{d}x = 1.
+\]
+如果你对 \LaTeX{} 公式不熟悉，可以使用 \TeX Page 的公式编辑器
+（工具 → 公式编辑器）。
+
+
+\section{参考文献配置策略}
+本文档类使用 \pkg{biblatex} 为参考文献提供支持，用户需要在
+主文件所在目录下（或其子目录下）添加文献数据库（\texttt{.bib}）
+文件。然后在导言区使用 \cs{addbibresource} 命令载入文献数据库。
+举个例子（假设文献数据库名为 \texttt{ref.bib}）：
+\begin{code}
+\addbibresource{ref.bib}
+\end{code}
+假定这个 \texttt{ref.bib} 包含了以下内容（\texttt{.bib} 文件的
+格式可以参考刘海洋\cite{latexbook}，也可以参考 
+\url{http://mirrors.ctan.org/info/lshort%
+/chinese/lshort-zh-cn.pdf}）：
+{\footnotesize\lstinputlisting[numbers=none]{bib/ref.bib}}
+在正文中引用文献数据库中的内容只需使用 \cs{cite} 命令。例如，
+\begin{code}
+\cite{sszb}
+\end{code}
+会得到\cite{sszb}；
+\begin{code}[last]
+\cite{texbook,texbytopic}
+\end{code}
+会得到\cite{texbook,texbytopic}。
+
+\textcolor{red}{输出参考文献列表的命令是 \cs{printbibliography}。}
+
+\section{附录相关命令}
+使用 \cs{appendix} 命令，表示其后的内容为附录，然后正常使用 
+\cs{chapter} 命令即可。
+
+
+
+
+
+
+\chapter{代码环境支持：\pkg{cupcode} 宏包}
+本文档类还附带了一个 \pkg{cupcode} 宏包（需要手动载入），
+此宏包提供了一个 \env{code} 环境，用于排版代码。使用此宏包
+只需在导言区加上：
+\begin{code}
+\usepackage{cupcode}
+\end{code}
+\env{code} 环境可以带一个可选参数，表示第一行的行号。这一
+可选参数也可以是 \opt{last}，表示继续上一个代码环境的行号。
+举个例子：
+\begin{lstlisting}
+\begin{code}[last]
+<code>
+\end{code}
+\end{lstlisting}
+
+\chapter{结\qquad 论}
+“结论”应当为最后一章，建议章标题用如下的代码：
+\begin{code}
+\chapter{结\qquad 论}
+\end{code}
+这与 \pkg{hyperref} 宏包的兼容性有关。如果需要在文档中使用 
+\pkg{hyperref}，建议在导言区的\textbf{最后}使用，并开启 
+\option{unicode} 选项。
+
+\printbibliography
+
+\appendix
+\chapter{代码实现}
+本文档类并未使用 DocStrip 作为文学编程工具，因此具体实现要查看
+文档类文件本身，也就是 \texttt{cupthesis.cls}。
+
+\texttt{cupthesis.cls} 中的注释写得很充分，阅读起来应该不难
+（如果您对 \LaTeXe{} 底层比较熟悉的话）。
+
+\begin{finalthanks}
+听我说谢谢你，
+因为有你，温暖了四季～
+
+谢谢你，感谢有你，
+世界更美丽～
+
+我要谢谢你，
+因为有你，爱常在心底～
+
+谢谢你，感谢有你，
+把幸福传递～
+\end{finalthanks}
+
+
+\end{document}

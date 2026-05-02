@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Overview of the four field sites used in this study (250 shots subsampled per site).}
+\label{tab:sites}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+       & \multicolumn{3}{c}{Acquisition}
+       & \multicolumn{3}{c}{Geometry}
+       & \multicolumn{2}{c}{First-break labels} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Site
+  & \# Shots & $dt$ (ms) & $n_t$
+  & Traces/shot$^{\dagger}$ & Max offset$^{\ddagger}$ (m) & $dx$ (m)
+  & FB range$^{\S}$ (ms) & Valid pick ratio \\
+\midrule
+Brunswick & 250 & 2 &  751 & 3111\,[2361,\,3355] & 51{,}815 & ---       & 28--970 & 82\,\% \\
+Halfmile  & 250 & 2 &  751 &  198\,[\phantom{0}51,\,\phantom{0}201] &     40 & 1$^{*}$ & 44--455 & 94\,\% \\
+Lalor     & 250 & 1 & 1501 &  167\,[106,\,\phantom{0}175] &     82 & 1$^{*}$ & 20--419 & 72\,\% \\
+Sudbury   & 250 & 2 & 1001 &  180\,[\phantom{0}21,\,\phantom{0}241] &  1{,}718 & 20.7    & 40--198 & 42\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize
+$^{\dagger}$ median\,[min, max] across 250 shots.\quad
+$^{\ddagger}$ median of per-shot maximum source--receiver offset.\quad
+$^{\S}$ median \texttt{fb\_min}\,--\,median \texttt{fb\_max}.\quad
+$^{*}$ stored as receiver index, not metric distance.
+\end{table}
