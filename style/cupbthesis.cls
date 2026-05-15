@@ -69,7 +69,8 @@
 \DeclareOption{thesis}{\gdef\@@thesis@name{毕业论文}}
 \DeclareOption{project}{\gdef\@@thesis@name{毕业设计}}
 \def\@totaltitle@text{本科生\@@thesis@name}
-\def\@totaltitle{{\fontsize{36pt}{36pt}\selectfont\scalebox{1}[1.35]{\bfseries\@totaltitle@text}}}
+%\def\@totaltitle{{\fontsize{36pt}{36pt}\selectfont\scalebox{1}[1.35]{\bfseries\@totaltitle@text}}}
+\def\@totaltitle{{\fontsize{48pt}{48pt}\selectfont\scalebox{1}[1.35]{\bfseries\@totaltitle@text}}}
 \ProcessOptions\relax
 \RequirePackage{xkeyval}
 \define@key{cupset}{title}[（题目）]{\gdef\cupset@opt@title{#1}}
@@ -137,22 +138,27 @@
   \hfill{\zihao{-4}
     \begin{tabular}{|l@{}l|}
     \hline
-    \textbf{单位代码：}\mbox{}& 
-    \textbf{\fontspec{SimSun}[AutoFakeBold=3]\cupset@opt@code} \\
-    \textbf{学\qquad 号：}\mbox{}& 
-    \textbf{\fontspec{SimSun}[AutoFakeBold=3]\cupset@opt@stunum} \\
+    %\textbf{单位代码：}\mbox{}& 
+    %\textbf{\fontspec{SimSun}[AutoFakeBold=3]\cupset@opt@code} \\
+    %\textbf{学\qquad 号：}\mbox{}& 
+    %\textbf{\fontspec{SimSun}[AutoFakeBold=3]\cupset@opt@stunum} \\
+    {\hei\textbf{单位代码：}}\mbox{}& 
+    {\hei\textbf{\cupset@opt@code}} \\
+    {\hei\textbf{学\qquad 号：}}\mbox{}& 
+    {\hei\textbf{\cupset@opt@stunum}} \\
     \hline
     \end{tabular}
   }\par
   \vskip1.56cm
   \begin{center}
     % 图片 logo。
-    \includegraphics[width=13.5cm]{cuplogo.jpg}\par
+    \includegraphics[width=16cm]{cuplogo.jpg}\par
     \vskip10pt
     {\@totaltitle}\par%
     \vskip78pt%
     % 标题表格，但是不用表格。
-    {\btfang\bfseries\zihao{3}
+    %{\btfang\bfseries\zihao{3}
+    {\hei\bfseries\zihao{3}
       \begin{tabular}{r@{\hspace{1em}}l}
         题\qquad 目 & \@title@box{\cupset@opt@title} % 这里无需换行
         学院名称    & \parbox[t]{15em}{\uline{\cupset@opt@school\hfill\mbox{}}} \\[5pt]
@@ -164,7 +170,9 @@
     \thispagestyle{empty}
   \end{center}
   \vfill
-  \hfil{\zihao{-3}\fontspec{SimSun}[AutoFakeBold=3]\bfseries 起止时间：\uline{\cupset@opt@datefrom\quad 
+  %\hfil{\zihao{-3}\fontspec{SimSun}[AutoFakeBold=3]\bfseries 起止时间：\uline{\cupset@opt@datefrom\quad 
+  %  至\quad\cupset@opt@dateto}}
+  \hfil{\zihao{-3}\hei\bfseries 起止时间：\uline{\cupset@opt@datefrom\quad 
     至\quad\cupset@opt@dateto}}
   \setcounter{footnote}{0}
   \global\let\thanks\relax
@@ -187,7 +195,7 @@
 }{\vskip18pt\noindent\textbf{\sffamily 关键词：#1}\clearpage}
 \DeclareDocumentEnvironment{enabstract}{m}{%
   \vspace*{1pt}
-  \noindent\hfil{\zihao{-3}\cupset@opt@entitle}\par%
+  \noindent\hfil{\zihao{-3}\parbox{.85\textwidth}{\centering\cupset@opt@entitle}}\hfil\par%
   \vspace*{32pt}
   \noindent\hfil{\zihao{-3}\bfseries\abstractname@en}%
   \addcontentsline{toc}{chapter}{\abstractname@en}%
@@ -392,14 +400,21 @@
 
 % 图表格式处理。可以通过 LaTeX 底层的 \@captype 来设置，但是这里直接使用 bicaption 宏包。
 \RequirePackage{bicaption}
+\DeclareCaptionFont{wuhao}{\zihao{5}}
+\captionsetup{font=wuhao}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \captionsetup*[figure][bi-first]
-    {name=图,labelfont=sf,textfont=sf,labelsep=quad}
+    {name=图,labelfont=rm,textfont=rm,labelsep=quad}
 \captionsetup*[table][bi-first]
-    {name=表,labelfont=sf,textfont=sf,labelsep=quad}
+    {name=表,labelfont=rm,textfont=rm,labelsep=quad}
 \captionsetup*[figure][bi-second]
-    {name=Figure,labelfont=bf,textfont=bf,labelsep=quad}
+    {name=Figure,labelfont={rm,bf},textfont={rm,bf},labelsep=quad}
 \captionsetup*[table][bi-second]
-    {name=Table,labelfont=bf,textfont=bf,labelsep=quad}
+    {name=Table,labelfont={rm,bf},textfont={rm,bf},labelsep=quad}
 % 备用图表标题解决方案。
 % 如果不需要使用双语标题，可把前面 9 行注释掉，将后面 5 行取消注释
 % \RequirePackage{caption}
